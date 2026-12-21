@@ -89,6 +89,7 @@ $nav-underline-link-active-border-color: currentcolor !default;
 
     .tab-content {
         position: relative;
+        overflow: hidden;
     }
 
     // size variants
