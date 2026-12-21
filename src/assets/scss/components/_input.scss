@@ -138,6 +138,11 @@ $input-icon-padding-lg: 3rem !default;
         width: 100%;
     }
 
+    .form-select,
+    .form-control {
+        height: 100%;
+    }
+
     // Space for the icon
     .form-select,
     .form-control {
