@@ -2,6 +2,8 @@ import type { OrugaConfig } from "@oruga-ui/oruga-next";
 
 const bootstrapConfig: OrugaConfig = {
     override: true,
+    scrollClipClass: "scroll-clipped",
+    scrollKeepClass: "scroll-hidden",
     autocomplete: {
         rootClass: "autocomplete",
         itemEmptyClass: "disabled",
@@ -105,8 +107,6 @@ const bootstrapConfig: OrugaConfig = {
             else if (position == "center") return "justify-content-center";
             else if (position == "right") return "justify-content-end";
         },
-        scrollClipClass: "scroll-clipped",
-        scrollKeepClass: "scroll-hidden",
     },
     dropdown: {
         rootClass: "dropdown",
@@ -122,8 +122,6 @@ const bootstrapConfig: OrugaConfig = {
         itemFocusedClass: "focused",
         itemClickableClass: "clickable",
         itemDisabledClass: "disabled",
-        scrollClipClass: "scroll-clipped",
-        scrollKeepClass: "scroll-hidden",
     },
     datepicker: {
         rootClass: "datepicker",
@@ -261,8 +259,6 @@ const bootstrapConfig: OrugaConfig = {
         overlayClass: "loading-overlay",
         labelClass: "loading-label",
         iconClass: "icon",
-        scrollClipClass: "scroll-clipped",
-        scrollKeepClass: "scroll-hidden",
     },
     menu: {
         rootClass: "menu",
@@ -289,8 +285,6 @@ const bootstrapConfig: OrugaConfig = {
         closeClass: "btn-close",
         fullScreenClass: "fullscreen",
         mobileClass: "mobile",
-        scrollClipClass: ["scroll-clipped", "modal-open"],
-        scrollKeepClass: "scroll-hidden",
     },
     notification: {
         rootClass: "notifictation alert",
@@ -390,8 +384,6 @@ const bootstrapConfig: OrugaConfig = {
         mobileClass: "mobile",
         inlineClass: "inline",
         teleportClass: "teleported",
-        scrollClipClass: "scroll-clipped",
-        scrollKeepClass: "scroll-hidden",
     },
     skeleton: {
         rootClass: "skeleton",
@@ -562,12 +554,9 @@ const bootstrapConfig: OrugaConfig = {
     },
     tooltip: {
         rootClass: "tooltip-wrapper",
-        alwaysClass: "always",
-        multilineClass: "multiline",
-        variantClass: "variant-",
-        positionClass: "position-",
+        arrowVariantClass: "variant-",
+        contentVariantClass: "variant-",
         teleportClass: "teleported",
-        triggerClass: "tooltip-trigger",
         contentClass: "tooltip-content",
     },
     tree: {
