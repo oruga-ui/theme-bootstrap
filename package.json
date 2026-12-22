@@ -70,7 +70,6 @@
     "eslint-plugin-compat": "^7.0.2",
     "eslint-plugin-jsdoc": "^65.9.2",
     "eslint-plugin-vue": "^10.14.0",
-    "jiti": "^2.7.0",
     "npm-check-updates": "^23.1.1",
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.3",
