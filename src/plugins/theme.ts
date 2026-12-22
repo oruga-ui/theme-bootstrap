@@ -13,7 +13,6 @@ const bootstrapConfig: OrugaConfig = {
         itemClass: "breadcrumb-item",
         activeClass: "active",
         disabledClass: "disabled",
-        seperatorClass: "seperator",
         sizeClass: "size-",
         variantClass: "variant-",
         positionClass: (position: string) => {
