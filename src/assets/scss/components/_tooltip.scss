@@ -1,8 +1,7 @@
 /* @docs */
 $tooltip-arrow-spacer: 2px !default;
-$tooltip-content-multiline-width: 50vw !default;
 $tooltip-shadow: $box-shadow-sm !default;
-$tooltip-zindex: $zindex-tooltip;
+$tooltip-zindex: $zindex-tooltip !default;
 /* @docs */
 
 /* @bootstrap docs */
@@ -21,325 +20,163 @@ $tooltip-zindex: $zindex-tooltip;
 // $tooltip-bg:               null; // Deprecated in Bootstrap 5.2.0 for CSS variables
 /* @bootstrap docs */
 
+// Supported placements as (block side, inline side) of the content relative to the trigger.
+// The `position` prop maps to the `data-position` attribute, e.g. "top" or "top,left".
+// Combined placements come last so they override the single side rules.
+$_tooltip-positions: (
+    (null, "left"),
+    (null, "right"),
+    ("top", null),
+    ("bottom", null),
+    ("top", "left"),
+    ("top", "right"),
+    ("bottom", "left"),
+    ("bottom", "right")
+);
+
+@function _tooltip-position-selector($block, $inline) {
+    $selector: "";
+    @if $block {
+        $selector: $selector + '[data-position*="#{$block}"]';
+    }
+    @if $inline {
+        $selector: $selector + '[data-position*="#{$inline}"]';
+    }
+
+    @return $selector;
+}
+
+// Places the arrow on the content edge that faces the trigger.
+@mixin _tooltip-arrow-placement($block, $inline) {
+    $width: calc(var(--#{$prefix}tooltip-arrow-width) / 2);
+    $height: var(--#{$prefix}tooltip-arrow-height);
+
+    @if $block {
+        // arrow on the bottom or top edge
+        @if $block == "top" {
+            top: 100%;
+            bottom: auto;
+            border-color: currentcolor transparent transparent;
+            border-width: $height $width 0;
+        } @else {
+            top: auto;
+            bottom: 100%;
+            border-color: transparent transparent currentcolor;
+            border-width: 0 $width $height;
+        }
+
+        // move the arrow to the corner next to the trigger
+        @if $inline == "left" {
+            right: var(--#{$prefix}tooltip-padding-x);
+            left: auto;
+            transform: none;
+        } @else if $inline == "right" {
+            right: auto;
+            left: var(--#{$prefix}tooltip-padding-x);
+            transform: none;
+        } @else {
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    } @else {
+        // arrow on the right or left edge
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+
+        @if $inline == "left" {
+            right: auto;
+            left: 100%;
+            border-color: transparent transparent transparent currentcolor;
+            border-width: $width 0 $width $height;
+        } @else {
+            right: 100%;
+            left: auto;
+            border-color: transparent currentcolor transparent transparent;
+            border-width: $width $height $width 0;
+        }
+    }
+}
+
 .tooltip-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+// The content is a native popover, which may be teleported out of the wrapper.
+// Oruga places it next to the trigger with the CSS `position-area` property
+// and sets a `data-position` attribute.
+.tooltip-content {
     --#{$prefix}tooltip-max-width: #{$tooltip-max-width};
-    --#{$prefix}tooltip-border-radius: #{$tooltip-border-radius};
+    --#{$prefix}tooltip-padding-x: #{$tooltip-padding-x};
+    --#{$prefix}tooltip-padding-y: #{$tooltip-padding-y};
     --#{$prefix}tooltip-font-size: #{$tooltip-font-size};
+    --#{$prefix}tooltip-color: #{$tooltip-color};
+    --#{$prefix}tooltip-bg: #{$tooltip-bg};
+    --#{$prefix}tooltip-border-radius: #{$tooltip-border-radius};
     --#{$prefix}tooltip-shadow: #{$tooltip-shadow};
     --#{$prefix}tooltip-zindex: #{$tooltip-zindex};
-    --#{$prefix}tooltip-bg: #{$tooltip-bg};
-    --#{$prefix}tooltip-color: #{$tooltip-color};
-
     --#{$prefix}tooltip-arrow-width: #{$tooltip-arrow-width};
     --#{$prefix}tooltip-arrow-height: #{$tooltip-arrow-height};
     --#{$prefix}tooltip-arrow-spacer: #{$tooltip-arrow-spacer};
-    --#{$prefix}tooltip-content-multiline-width: #{$tooltip-content-multiline-width};
 
-    $tooltip-arrow-size: min(
-        var(--#{$prefix}tooltip-arrow-width),
-        var(--#{$prefix}tooltip-arrow-height)
-    );
+    // gap between trigger and content, on every side,
+    // so it is still correct when a position fallback flips the content
+    $offset: var(--#{$prefix}tooltip-arrow-height);
+    $spacer: var(--#{$prefix}tooltip-arrow-spacer);
+    margin: calc($offset + $spacer);
+    overflow: visible;
+    border: 0;
+    max-width: var(--#{$prefix}tooltip-max-width);
+    padding: var(--#{$prefix}tooltip-padding-y)
+        var(--#{$prefix}tooltip-padding-x);
+    z-index: var(--#{$prefix}tooltip-zindex);
 
-    position: relative;
-    display: inline-flex;
+    @include reset-text();
+    // `maxWidth` sets `white-space: wrap` inline, which overrides this
+    white-space: nowrap;
+    font-size: var(--#{$prefix}tooltip-font-size);
+    color: var(--#{$prefix}tooltip-color);
+    background: var(--#{$prefix}tooltip-bg);
+    border-radius: var(--#{$prefix}tooltip-border-radius);
+    box-shadow: var(--#{$prefix}tooltip-shadow);
 
-    // Color variants
+    // fade in when the popover opens
+    @include transition($transition-fade);
+
+    @starting-style {
+        &:popover-open {
+            opacity: 0;
+        }
+    }
+
+    // color variants
     @each $name, $color in $theme-colors {
-        .variant-#{$name} {
+        &.variant-#{$name} {
             --#{$prefix}tooltip-color: var(--#{$prefix}#{$name}-contrast);
             --#{$prefix}tooltip-bg: var(--#{$prefix}#{$name});
         }
 
-        .variant-#{$name}-subtle {
+        &.variant-#{$name}-subtle {
             --#{$prefix}tooltip-color: var(--#{$prefix}body-color);
             --#{$prefix}tooltip-bg: var(--#{$prefix}#{$name}-border-subtle);
         }
     }
 
-    .tooltip-trigger {
-        width: 100%;
+    // position variants
+    @each $block, $inline in $_tooltip-positions {
+        &#{_tooltip-position-selector($block, $inline)} .tooltip-arrow {
+            @include _tooltip-arrow-placement($block, $inline);
+        }
     }
 
-    .tooltip-content {
+    .tooltip-arrow {
         position: absolute;
-        white-space: nowrap;
-        color: var(--#{$prefix}tooltip-color);
-        border-radius: var(--#{$prefix}tooltip-border-radius);
-        background: var(--#{$prefix}tooltip-bg);
-        box-shadow: var(--#{$prefix}tooltip-shadow);
-        width: auto;
-        max-width: var(--#{$prefix}tooltip-max-width);
-        padding: $tooltip-padding-y $tooltip-padding-x;
-        font-size: var(--#{$prefix}tooltip-font-size);
-        z-index: var(--#{$prefix}tooltip-zindex);
-
-        &::before {
-            position: absolute;
-            content: "";
-            pointer-events: none;
-            border-top-color: var(--#{$prefix}tooltip-bg);
-            width: var(--#{$prefix}tooltip-arrow-width);
-            height: var(--#{$prefix}tooltip-arrow-height);
-            z-index: var(--#{$prefix}tooltip-zindex);
-        }
-
-        &.always {
-            visibility: visible;
-        }
-
-        &.multiline {
-            text-align: center;
-            white-space: normal;
-            width: var(--#{$prefix}tooltip-content-multiline-width);
-        }
-
-        // Positioning
-        &.position {
-            &-top {
-                top: auto;
-                right: auto;
-                bottom: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                left: 50%;
-                transform: translateX(-50%);
-
-                &::before {
-                    top: 100%;
-                    right: auto;
-                    bottom: auto;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-top: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-right: $tooltip-arrow-size solid transparent;
-                    border-left: $tooltip-arrow-size solid transparent;
-                }
-            }
-
-            &-bottom {
-                top: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                right: auto;
-                bottom: auto;
-                left: 50%;
-                transform: translateX(-50%);
-
-                &::before {
-                    top: auto;
-                    right: auto;
-                    bottom: 100%;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-right: $tooltip-arrow-size solid transparent;
-                    border-bottom: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-left: $tooltip-arrow-size solid transparent;
-                }
-            }
-
-            &-right {
-                top: 50%;
-                right: auto;
-                bottom: auto;
-                left: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                transform: translateY(-50%);
-
-                &::before {
-                    top: 50%;
-                    right: 100%;
-                    bottom: auto;
-                    left: auto;
-                    transform: translateY(-50%);
-                    border-top: $tooltip-arrow-size solid transparent;
-                    border-right: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-bottom: $tooltip-arrow-size solid transparent;
-                }
-            }
-
-            &-left {
-                top: 50%;
-                right: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                bottom: auto;
-                left: auto;
-                transform: translateY(-50%);
-
-                &::before {
-                    top: 50%;
-                    right: auto;
-                    bottom: auto;
-                    left: 100%;
-                    transform: translateY(-50%);
-                    border-top: $tooltip-arrow-size solid transparent;
-                    border-bottom: $tooltip-arrow-size solid transparent;
-                    border-left: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                }
-            }
-
-            &-top-right {
-                top: auto;
-                right: 0;
-                bottom: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                left: auto;
-                transform: translateX(50%);
-
-                &::before {
-                    top: 100%;
-                    right: auto;
-                    bottom: auto;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-top: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-right: calc($tooltip-arrow-size * 2) solid
-                        transparent;
-                    border-left: 0 solid transparent;
-                }
-            }
-
-            &-top-left {
-                top: auto;
-                right: auto;
-                bottom: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                left: 0;
-                transform: translateX(-50%);
-
-                &::before {
-                    top: 100%;
-                    right: auto;
-                    bottom: auto;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-top: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-right: 0 solid transparent;
-                    border-left: calc($tooltip-arrow-size * 2) solid transparent;
-                }
-            }
-
-            &-bottom-right {
-                top: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                right: 0;
-                bottom: auto;
-                left: auto;
-                transform: translateX(50%);
-
-                &::before {
-                    top: auto;
-                    right: auto;
-                    bottom: 100%;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-right: calc($tooltip-arrow-size * 2) solid
-                        transparent;
-                    border-bottom: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                    border-left: 0 solid transparent;
-                }
-            }
-
-            &-bottom-left {
-                top: calc(
-                    100% + $tooltip-arrow-size +
-                        var(--#{$prefix}tooltip-arrow-spacer)
-                );
-                right: auto;
-                bottom: auto;
-                left: 0;
-                transform: translateX(-50%);
-
-                &::before {
-                    top: auto;
-                    right: auto;
-                    bottom: 100%;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    border-right: 0 solid transparent;
-                    border-left: calc($tooltip-arrow-size * 2) solid transparent;
-                    border-bottom: $tooltip-arrow-size solid
-                        var(--#{$prefix}tooltip-bg);
-                }
-            }
-        }
-    }
-
-    &.teleported {
-        // position
-        .position {
-            &-top,
-            &-top-left,
-            &-top-right {
-                margin-top: calc(
-                    -1 *
-                        (
-                            $tooltip-arrow-size +
-                                var(--#{$prefix}tooltip-arrow-spacer)
-                        )
-                );
-            }
-
-            &-bottom,
-            &-bottom-left,
-            &-bottom-right {
-                margin-top: calc(
-                    $tooltip-arrow-size + var(--#{$prefix}tooltip-arrow-spacer)
-                );
-            }
-
-            &-right {
-                margin-left: calc(
-                    $tooltip-arrow-size + var(--#{$prefix}tooltip-arrow-spacer)
-                );
-            }
-
-            &-left {
-                margin-left: calc(
-                    -1 *
-                        (
-                            $tooltip-arrow-size +
-                                var(--#{$prefix}tooltip-arrow-spacer)
-                        )
-                );
-            }
-        }
-    }
-
-    // States
-    &[disabled="true"] {
-        .tooltip-content {
-            display: none;
-        }
-    }
-
-    &.dashed {
-        .tooltip-content {
-            border-bottom: 1px dashed var(--#{$prefix}gray-light);
-        }
-    }
-
-    &.square {
-        .tooltip-content {
-            border-radius: 0;
-        }
+        width: 0;
+        height: 0;
+        pointer-events: none;
+        color: var(--#{$prefix}tooltip-bg);
+        border: 0 solid transparent;
     }
 }
