@@ -1,6 +1,6 @@
 /* @docs */
-$badge-bg: $light;
-$badge-color: $dark;
+$badge-bg: var(--#{$prefix}tertiary-bg);
+$badge-color: var(--#{$prefix}emphasis-color);
 $badge-icon-space: 0.25em !default;
 $badge-border-color: transparent !default;
 /* @docs */
