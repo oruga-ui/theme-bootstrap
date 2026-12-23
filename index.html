@@ -5,18 +5,17 @@
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // apply color scheme before first paint (see src/composables/colorScheme.ts)
-      (function () {
-        var s = localStorage.getItem("color-scheme");
+      // apply the stored color scheme before the first paint (see src/composables/colorScheme.ts)
+      try {
+        var scheme = localStorage.getItem("color-scheme");
         var dark =
-          s === "dark" ||
-          (s !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-        document.documentElement.setAttribute(
-          "data-bs-theme",
-          dark ? "dark" : "light",
-        );
-        document.documentElement.classList.toggle("dark", dark);
-      })();
+          scheme === "dark" ||
+          (scheme !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        var root = document.documentElement;
+        root.classList.toggle("dark", dark);
+        root.setAttribute("data-bs-theme", dark ? "dark" : "light");
+      } catch (e) {}
     </script>
     <title>Vite App</title>
   </head>
