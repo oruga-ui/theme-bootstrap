@@ -1,6 +1,15 @@
 <script setup lang="ts">
 import components from "@/components";
 import { RouterLink, RouterView } from "vue-router";
+import { useColorScheme, type ColorScheme } from "@/composables/colorScheme";
+
+const { colorScheme } = useColorScheme();
+
+const schemes: { value: ColorScheme; label: string }[] = [
+    { value: "auto", label: "Auto" },
+    { value: "light", label: "Light" },
+    { value: "dark", label: "Dark" },
+];
 </script>
 
 <template>
@@ -13,6 +22,19 @@ import { RouterLink, RouterView } from "vue-router";
                     alt="Logo Oruga Theme Bootstrap" />
                 <b>Oruga Bootstrap Theme</b>
             </RouterLink>
+
+            <div class="color-scheme" role="group" aria-label="Color scheme">
+                <button
+                    v-for="scheme in schemes"
+                    :key="scheme.value"
+                    type="button"
+                    class="color-scheme__btn"
+                    :class="{ active: colorScheme === scheme.value }"
+                    :aria-pressed="colorScheme === scheme.value"
+                    @click="colorScheme = scheme.value">
+                    {{ scheme.label }}
+                </button>
+            </div>
 
             <hr />
 
@@ -77,6 +99,36 @@ import { RouterLink, RouterView } from "vue-router";
             &.router-link-exact-active {
                 color: rgb(181, 122, 255);
             }
+        }
+    }
+}
+
+.color-scheme {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--vp-c-divider, var(--bs-border-color));
+    border-radius: 6px;
+
+    &__btn {
+        flex: 1;
+        padding: 2px 0;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--vp-c-text-2, inherit);
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        border-radius: 4px;
+
+        &:hover {
+            color: var(--vp-c-text-1);
+        }
+
+        &.active {
+            color: var(--vp-c-text-1);
+            background-color: var(--vp-c-bg-soft, var(--bs-tertiary-bg));
         }
     }
 }

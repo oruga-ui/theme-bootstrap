@@ -13,7 +13,7 @@ $datepicker-cell-width: calc(#{100%} / 7) !default;
 $datepicker-cell-border-width: 1px !default;
 $datepicker-cell-border-color: transparent !default;
 $datepicker-cell-border-radius: var(--#{$prefix}border-radius) !default;
-$datepicker-cell-color: var(--#{$prefix}black) !default;
+$datepicker-cell-color: var(--#{$prefix}body-color) !default;
 $datepicker-cell-bg: transparent !default;
 $datepicker-cell-hovered-color: var(--#{$prefix}secondary-contrast) !default;
 $datepicker-cell-hovered-bg: var(--#{$prefix}secondary) !default;

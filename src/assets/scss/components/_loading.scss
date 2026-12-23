@@ -1,7 +1,7 @@
 /* @docs */
 $loading-zindex: $zindex-sticky !default;
 $loading-zindex-fullpage: $zindex-fixed !default;
-$loading-overlay: rgba(255, 255, 255, 0.5) !default;
+$loading-overlay: rgba(var(--#{$prefix}body-bg-rgb), 0.5) !default;
 /* @docs */
 
 .loading {
