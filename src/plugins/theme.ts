@@ -89,6 +89,12 @@ const bootstrapConfig: OrugaConfig = {
         activeClass: "active",
         teleportClass: "teleported",
         fullscreenClass: "modal-fullscreen",
+        sizeClass: (size: string) => {
+            if (size === "small") return "modal-sm";
+            else if (size === "medium") return "modal-md";
+            else if (size === "large") return "modal-lg";
+            else return `modal-${size}`;
+        },
         backdropClass: undefined,
         contentClass: "modal-content",
         contentPositionClass: "text-",

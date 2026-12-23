@@ -77,6 +77,15 @@
             margin: auto;
             width: fit-content;
             height: fit-content;
+
+            // size variants: bootstrap's `.modal-sm`, `.modal-lg` and `.modal-xl`
+            // set `--bs-modal-width` responsively; `.modal-md` keeps the default width
+            &.modal-sm,
+            &.modal-md,
+            &.modal-lg,
+            &.modal-xl {
+                width: min(var(--#{$prefix}modal-width), 100%);
+            }
         }
     }
 
