@@ -55,7 +55,7 @@ $input-icon-padding-lg: 3rem !default;
 // $input-color:                           var(--#{$prefix}body-color);
 // $input-border-color:                    var(--#{$prefix}border-color);
 // $input-border-width:                    $input-btn-border-width;
-// $input-box-shadow:                      $box-shadow-inset;
+// $input-box-shadow:                      var(--#{$prefix}box-shadow-inset);
 
 // $input-border-radius:                   var(--#{$prefix}border-radius);
 // $input-border-radius-sm:                var(--#{$prefix}border-radius-sm);
@@ -110,7 +110,7 @@ $input-icon-padding-lg: 3rem !default;
 // $form-select-border-width:        $input-border-width;
 // $form-select-border-color:        $input-border-color;
 // $form-select-border-radius:       $input-border-radius;
-// $form-select-box-shadow:          $box-shadow-inset;
+// $form-select-box-shadow:          var(--#{$prefix}box-shadow-inset);
 
 // $form-select-focus-border-color:  $input-focus-border-color;
 // $form-select-focus-width:         $input-focus-width;

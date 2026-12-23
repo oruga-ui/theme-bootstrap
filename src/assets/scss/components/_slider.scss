@@ -9,9 +9,9 @@ $slider-tick-bg: var(--#{$prefix}gray) !default;
 // $form-range-track-width:          100%;
 // $form-range-track-height:         .5rem;
 // $form-range-track-cursor:         pointer;
-// $form-range-track-bg:             var(--#{$prefix}tertiary-bg);
+// $form-range-track-bg:             var(--#{$prefix}secondary-bg);
 // $form-range-track-border-radius:  1rem;
-// $form-range-track-box-shadow:     $box-shadow-inset;
+// $form-range-track-box-shadow:     var(--#{$prefix}box-shadow-inset);
 
 // $form-range-thumb-width:                   1rem;
 // $form-range-thumb-height:                  $form-range-thumb-width;
