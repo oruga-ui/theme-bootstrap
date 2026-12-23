@@ -56,6 +56,18 @@ createApp(App).use(Oruga, bootstrapConfig).mount("#app");
 
 Please note, this package can be used without importing any other Oruga styling or theme.
 
+### Dark mode
+
+The theme builds on the color modes of Bootstrap 5.3. Set the `data-bs-theme` attribute on the `<html>` element (or any other element) to switch the color scheme:
+
+```js
+document.documentElement.setAttribute("data-bs-theme", "dark");
+```
+
+Bootstrap does not follow the system setting by itself. To support an automatic mode, read `window.matchMedia("(prefers-color-scheme: dark)")` and set `data-bs-theme` to `light` or `dark` accordingly.
+
+The theme styles use the Bootstrap CSS variables (`--bs-body-bg`, `--bs-body-color`, ...), so they follow the selected mode. Values that are compiled from SASS variables are fixed at build time and do not change with the color scheme.
+
 ### Customization (SASS/SCSS)
 
 You have two options for including the theme: include all the styling at once (including the full Bootstrap), or include the Oruga theme and Bootstrap separately.
