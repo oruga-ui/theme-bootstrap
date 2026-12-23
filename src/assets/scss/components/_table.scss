@@ -22,7 +22,7 @@ $table-card-spacer: $spacer;
 
 // $table-cell-vertical-align:   top;
 
-// $table-color:                 var(--#{$prefix}body-color);
+// $table-color:                 var(--#{$prefix}emphasis-color);
 // $table-bg:                    var(--#{$prefix}body-bg);
 // $table-accent-bg:             transparent;
 
@@ -30,17 +30,17 @@ $table-card-spacer: $spacer;
 
 // $table-striped-color:         $table-color;
 // $table-striped-bg-factor:     .05;
-// $table-striped-bg:            rgba($black, $table-striped-bg-factor);
+// $table-striped-bg:            rgba(var(--#{$prefix}emphasis-color-rgb), $table-striped-bg-factor);
 
 // $table-active-color:          $table-color;
 // $table-active-bg-factor:      .1;
-// $table-active-bg:             rgba($black, $table-active-bg-factor);
+// $table-active-bg:             rgba(var(--#{$prefix}emphasis-color-rgb), $table-active-bg-factor);
 
 // $table-hover-color:           $table-color;
 // $table-hover-bg-factor:       .075;
-// $table-hover-bg:              rgba($black, $table-hover-bg-factor);
+// $table-hover-bg:              rgba(var(--#{$prefix}emphasis-color-rgb), $table-hover-bg-factor);
 
-// $table-border-factor:         .1;
+// $table-border-factor:         .2;
 // $table-border-width:          var(--#{$prefix}border-width);
 // $table-border-color:          var(--#{$prefix}border-color);
 

@@ -37,6 +37,7 @@ $btn-hover-box-shadow: $box-shadow-sm !default;
 // $btn-link-color:              var(--#{$prefix}link-color);
 // $btn-link-hover-color:        var(--#{$prefix}link-hover-color);
 // $btn-link-disabled-color:     $gray-600;
+// $btn-link-focus-shadow-rgb:   to-rgb(mix(color-contrast($link-color), $link-color, 15%));
 
 // // Allows for customizing button radius independently from global border radius
 // $btn-border-radius:           var(--#{$prefix}border-radius);

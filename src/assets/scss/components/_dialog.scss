@@ -11,14 +11,14 @@
 
 // $modal-title-line-height:           $line-height-base;
 
-// $modal-content-color:               null;
+// $modal-content-color:               var(--#{$prefix}body-color);
 // $modal-content-bg:                  var(--#{$prefix}body-bg);
 // $modal-content-border-color:        var(--#{$prefix}border-color-translucent);
 // $modal-content-border-width:        var(--#{$prefix}border-width);
 // $modal-content-border-radius:       var(--#{$prefix}border-radius-lg);
 // $modal-content-inner-border-radius: subtract($modal-content-border-radius, $modal-content-border-width);
-// $modal-content-box-shadow-xs:       $box-shadow-sm;
-// $modal-content-box-shadow-sm-up:    $box-shadow;
+// $modal-content-box-shadow-xs:       var(--#{$prefix}box-shadow-sm);
+// $modal-content-box-shadow-sm-up:    var(--#{$prefix}box-shadow);
 
 // $modal-backdrop-bg:                 $black;
 // $modal-backdrop-opacity:            .5;
@@ -37,6 +37,7 @@
 // $modal-md:                          500px;
 // $modal-lg:                          800px;
 // $modal-xl:                          1140px;
+// $modal-xxl:                         1320px;
 
 // $modal-fade-transform:              translate(0, -50px);
 // $modal-show-transform:              none;

@@ -16,7 +16,7 @@ $pagination-items-spacer: 0.5rem !default;
 // $pagination-bg:                     var(--#{$prefix}body-bg);
 // $pagination-border-radius:          var(--#{$prefix}border-radius);
 // $pagination-border-width:           var(--#{$prefix}border-width);
-// $pagination-margin-start:           calc(#{$pagination-border-width} * -1); // stylelint-disable-line function-disallowed-list
+// $pagination-margin-start:           calc(-1 * #{$pagination-border-width}); // stylelint-disable-line function-disallowed-list
 // $pagination-border-color:           var(--#{$prefix}border-color);
 
 // $pagination-focus-color:            var(--#{$prefix}link-hover-color);
