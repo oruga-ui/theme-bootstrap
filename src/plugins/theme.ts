@@ -492,6 +492,7 @@ const bootstrapConfig: OrugaConfig = {
         thSortableClass: "sortable",
         thSortedClass: "current-sort",
         thSortIconClass: "sort-icon",
+        thSortPriorityClass: "sort-priority",
         thDetailedClass: "chevron",
         thStickyClass: "sticky",
         thCheckboxClass: "checkbox",
@@ -579,6 +580,9 @@ const bootstrapConfig: OrugaConfig = {
         itemSelectedClass: "active",
         itemDisabledClass: "disabled",
         subtreeClass: "tree-subtree",
+        draggableClass: "draggable",
+        itemDraggingClass: "dragging",
+        itemDropTargetClass: "drop-target",
     },
     upload: {
         rootClass: "upload",

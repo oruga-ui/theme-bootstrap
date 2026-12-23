@@ -144,6 +144,13 @@ $table-card-spacer: $spacer;
                 position: absolute;
                 right: 0.5em;
             }
+
+            // sort position when sorted by multiple columns
+            .sort-priority {
+                font-size: 0.75em;
+                font-weight: var(--#{$prefix}font-weight-bold);
+                line-height: 1;
+            }
         }
 
         tbody tr {

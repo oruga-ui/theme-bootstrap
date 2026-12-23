@@ -15,9 +15,16 @@ $tree-icon-spacer: 0.25rem !default;
 $tree-subtree-border-left: 1px solid #445e00 !default;
 $tree-subtree-padding: 0 0.5em !default;
 $tree-subtree-margin: 0.5em 1.3em !default;
+$tree-item-dragging-opacity: 0.5 !default;
+$tree-item-drop-indicator-width: 2px !default;
+$tree-item-drop-indicator-color: var(--#{$prefix}primary) !default;
 /* @docs */
 
 .tree {
+    &.draggable .tree-item-label {
+        cursor: grab;
+    }
+
     &-list {
         --#{$prefix}tree-list-line-height: #{$tree-list-line-height};
 
@@ -37,6 +44,9 @@ $tree-subtree-margin: 0.5em 1.3em !default;
         --#{$prefix}tree-item-hover-color: #{$tree-item-hover-color};
         --#{$prefix}tree-item-disabled-bg: #{$tree-item-disabled-bg};
         --#{$prefix}tree-item-disabled-color: #{$tree-item-disabled-color};
+        --#{$prefix}tree-item-dragging-opacity: #{$tree-item-dragging-opacity};
+        --#{$prefix}tree-item-drop-indicator-width: #{$tree-item-drop-indicator-width};
+        --#{$prefix}tree-item-drop-indicator-color: #{$tree-item-drop-indicator-color};
 
         list-style: none;
         display: block;
@@ -51,6 +61,10 @@ $tree-subtree-margin: 0.5em 1.3em !default;
             margin: var(--#{$prefix}tree-item-margin);
             border: 0;
             border-radius: var(--#{$prefix}tree-item-border-radius);
+        }
+
+        &.dragging > .tree-item-label {
+            opacity: var(--#{$prefix}tree-item-dragging-opacity);
         }
 
         &.active {
@@ -78,6 +92,27 @@ $tree-subtree-margin: 0.5em 1.3em !default;
                     var(--#{$prefix}focus-ring-blur, 0)
                     var(--#{$prefix}focus-ring-width)
                     var(--#{$prefix}focus-ring-color);
+            }
+        }
+
+        // drop indicator, drawn as an inset shadow to avoid layout shifts
+        &.drop-target {
+            &[data-drop-position="before"] > .tree-item-label {
+                box-shadow: inset 0
+                    var(--#{$prefix}tree-item-drop-indicator-width) 0 0
+                    var(--#{$prefix}tree-item-drop-indicator-color);
+            }
+
+            &[data-drop-position="after"] > .tree-item-label {
+                box-shadow: inset 0
+                    calc(-1 * var(--#{$prefix}tree-item-drop-indicator-width)) 0
+                    0 var(--#{$prefix}tree-item-drop-indicator-color);
+            }
+
+            &[data-drop-position="inside"] > .tree-item-label {
+                box-shadow: inset 0 0 0
+                    var(--#{$prefix}tree-item-drop-indicator-width)
+                    var(--#{$prefix}tree-item-drop-indicator-color);
             }
         }
 
