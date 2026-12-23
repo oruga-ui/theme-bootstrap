@@ -6,11 +6,14 @@ $tooltip-zindex: $zindex-tooltip !default;
 
 /* @bootstrap docs */
 // $tooltip-font-size:                 $font-size-sm;
+// $tooltip-max-width:                 200px;
 // $tooltip-color:                     var(--#{$prefix}body-bg);
 // $tooltip-bg:                        var(--#{$prefix}emphasis-color);
 // $tooltip-border-radius:             var(--#{$prefix}border-radius);
+// $tooltip-opacity:                   .9;
 // $tooltip-padding-y:                 $spacer * .25;
 // $tooltip-padding-x:                 $spacer * .5;
+// $tooltip-margin:                    null; // TODO: remove this in v6
 
 // $tooltip-arrow-width:               .8rem;
 // $tooltip-arrow-height:              .4rem;
