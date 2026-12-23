@@ -6,18 +6,15 @@ $tooltip-zindex: $zindex-tooltip !default;
 
 /* @bootstrap docs */
 // $tooltip-font-size:                 $font-size-sm;
-// $tooltip-max-width:                 200px;
 // $tooltip-color:                     var(--#{$prefix}body-bg);
 // $tooltip-bg:                        var(--#{$prefix}emphasis-color);
 // $tooltip-border-radius:             var(--#{$prefix}border-radius);
-// $tooltip-opacity:                   .9;
 // $tooltip-padding-y:                 $spacer * .25;
 // $tooltip-padding-x:                 $spacer * .5;
-// $tooltip-margin:                    null; // TODO: remove this in v6
 
 // $tooltip-arrow-width:               .8rem;
 // $tooltip-arrow-height:              .4rem;
-// $tooltip-bg:               null; // Deprecated in Bootstrap 5.2.0 for CSS variables
+// $tooltip-arrow-color:               null; // Deprecated in Bootstrap 5.2.0 for CSS variables
 /* @bootstrap docs */
 
 // Supported placements as (block side, inline side) of the content relative to the trigger.
@@ -108,7 +105,6 @@ $_tooltip-positions: (
 // Oruga places it next to the trigger with the CSS `position-area` property
 // and sets a `data-position` attribute.
 .tooltip-content {
-    --#{$prefix}tooltip-max-width: #{$tooltip-max-width};
     --#{$prefix}tooltip-padding-x: #{$tooltip-padding-x};
     --#{$prefix}tooltip-padding-y: #{$tooltip-padding-y};
     --#{$prefix}tooltip-font-size: #{$tooltip-font-size};
@@ -128,7 +124,6 @@ $_tooltip-positions: (
     margin: calc($offset + $spacer);
     overflow: visible;
     border: 0;
-    max-width: var(--#{$prefix}tooltip-max-width);
     padding: var(--#{$prefix}tooltip-padding-y)
         var(--#{$prefix}tooltip-padding-x);
     z-index: var(--#{$prefix}tooltip-zindex);

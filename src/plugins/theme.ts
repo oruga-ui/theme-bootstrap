@@ -561,7 +561,6 @@ const bootstrapConfig: OrugaConfig = {
     tooltip: {
         rootClass: "tooltip-wrapper",
         arrowClass: "tooltip-arrow",
-        arrowVariantClass: "variant-",
         contentVariantClass: "variant-",
         teleportClass: "teleported",
         contentClass: "tooltip-content",
