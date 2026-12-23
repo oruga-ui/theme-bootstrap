@@ -125,40 +125,24 @@
 .zoom-in-enter-active,
 .zoom-in-leave-active {
     transition: opacity $animation-speed-fast $easing;
-
-    .animation-content {
-        transition: transform $animation-speed-fast $easing;
-    }
 }
 
 .zoom-in-enter,
 .zoom-in-enter-from,
 .zoom-in-leave-active {
     opacity: 0;
-
-    .animation-content {
-        transform: scale(0.95);
-    }
 }
 
 // Zoom Out
 .zoom-out-enter-active,
 .zoom-out-leave-active {
     transition: opacity $animation-speed-fast $easing;
-
-    .animation-content {
-        transition: transform $animation-speed-fast $easing;
-    }
 }
 
 .zoom-out-enter,
 .zoom-out-enter-from,
 .zoom-out-leave-active {
     opacity: 0;
-
-    .animation-content {
-        transform: scale(1.05);
-    }
 }
 
 // Slide

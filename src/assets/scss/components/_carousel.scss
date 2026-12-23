@@ -69,10 +69,6 @@ $carousel-indicator-spacer: $spacer !default;
         max-height: 100vh;
         background-color: var(--#{$prefix}carousel-overlay-background);
         z-index: var(--#{$prefix}carousel-overlay-zindex);
-
-        .carousel-indicator.has-background {
-            background: transparent;
-        }
     }
 
     .carousel-scene {

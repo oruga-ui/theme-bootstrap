@@ -145,7 +145,7 @@ $nav-underline-link-active-border-color: currentcolor !default;
             }
         }
 
-        &:not(.is-right) {
+        &:not(.position-right) {
             .nav {
                 margin-right: var(--#{$prefix}nav-tabs-spacer);
             }
