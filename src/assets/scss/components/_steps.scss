@@ -1,10 +1,10 @@
 /* @docs */
 $steps-marker-bg: var(--#{$prefix}gray-light) !default;
-$steps-marker-border: var(--#{$prefix}body-bg) !default;
+$steps-marker-border: var(--#{$prefix}white) !default;
 $steps-marker-color: var(--#{$prefix}white);
 $steps-color-active: var(--#{$prefix}primary);
-$steps-title-color: var(--#{$prefix}emphasis-color);
-$steps-title-bg: var(--#{$prefix}body-bg) !default;
+$steps-title-color: var(--#{$prefix}dark);
+$steps-title-bg: var(--#{$prefix}white) !default;
 $steps-title-font-weight: 500 !default;
 $steps-divider-height: 0.2em !default;
 $steps-content-spacer: 1rem !default;
@@ -56,7 +56,7 @@ $steps-vertical-padding: 1em 0 !default;
         }
 
         .step-marker {
-            --#{$prefix}steps-marker-bg: var(--#{$prefix}body-bg);
+            --#{$prefix}steps-marker-bg: #{$white};
             --#{$prefix}steps-marker-border: #{$color};
             --#{$prefix}steps-marker-color: #{$color};
         }
