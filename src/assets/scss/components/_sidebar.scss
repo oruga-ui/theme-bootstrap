@@ -79,19 +79,39 @@ $sidebar-reduced-height: 10vh !default;
         }
 
         &.slide-prev-leave-to {
+            position: fixed;
+            width: var(--#{$prefix}offcanvas-width);
             transform: translate3d(-100%, 0, 0);
         }
 
         &.slide-next-leave-to {
+            position: fixed;
+            width: var(--#{$prefix}offcanvas-width);
             transform: translate3d(100%, 0, 0);
         }
 
         &.slide-up-leave-to {
+            position: fixed;
+            height: var(--#{$prefix}offcanvas-height);
             transform: translate3d(0, -100%, 0);
         }
 
         &.slide-down-leave-to {
+            position: fixed;
+            height: var(--#{$prefix}offcanvas-height);
             transform: translate3d(0, 100%, 0);
+        }
+
+        &.slide-prev-enter-from,
+        &.slide-next-enter-from {
+            position: fixed;
+            width: var(--#{$prefix}offcanvas-width);
+        }
+
+        &.slide-up-enter-from,
+        &.slide-down-enter-from {
+            position: fixed;
+            height: var(--#{$prefix}offcanvas-height);
         }
     }
 
