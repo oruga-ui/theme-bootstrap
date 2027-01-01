@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:list";
 
 /* @docs */
 $btn-spacer: 0.5rem !default;
@@ -56,11 +57,36 @@ $btn-hover-box-shadow: $box-shadow-sm !default;
 // $btn-active-border-tint-amount:   10%;
 /* @bootstrap docs */
 
+$btn-variant-classes: ();
+
+@each $name, $color in $theme-colors {
+    $btn-variant-classes: list.append(
+        $btn-variant-classes,
+        ".btn-#{$name}",
+        comma
+    );
+    $btn-variant-classes: list.append(
+        $btn-variant-classes,
+        ".btn-outline-#{$name}",
+        comma
+    );
+    $btn-variant-classes: list.append(
+        $btn-variant-classes,
+        ".btn-inverted-#{$name}",
+        comma
+    );
+    $btn-variant-classes: list.append(
+        $btn-variant-classes,
+        ".btn-#{$name}-subtle",
+        comma
+    );
+}
+$btn-variant-classes: list.append($btn-variant-classes, ".btn-link", comma);
+$btn-variant-classes: list.append($btn-variant-classes, ".btn-inverted", comma);
+
 .btn {
     --#{$prefix}btn-spacer: #{$btn-spacer};
     --#{$prefix}btn-height: #{$btn-height};
-    --#{$prefix}btn-border-color: #{$btn-border-color};
-    --#{$prefix}btn-hover-border-color: #{$btn-hover-border-color};
     --#{$prefix}btn-hover-box-shadow: #{$btn-hover-box-shadow};
     --#{$prefix}btn-disabled-border-color: var(--#{$prefix}btn-border-color);
 
@@ -172,4 +198,9 @@ $btn-hover-box-shadow: $box-shadow-sm !default;
     &:has(.badge) {
         position: relative;
     }
+}
+
+.btn:not(:where(#{$btn-variant-classes})) {
+    --#{$prefix}btn-border-color: #{$btn-border-color};
+    --#{$prefix}btn-hover-border-color: #{$btn-hover-border-color};
 }
